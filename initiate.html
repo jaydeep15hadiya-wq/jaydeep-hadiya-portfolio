@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Client Intake - Jaydeep Hadiya</title>
+    <link rel="icon" type="image/jpeg" href="New%20Final.jpg" />
+    <link rel="apple-touch-icon" href="New%20Final.jpg" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            background-color: #e0e5ec;
+            color: #4a5568;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .skeuo-raised {
+            background: #e0e5ec;
+            box-shadow: 9px 9px 16px rgb(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .skeuo-inset {
+            background: #d1d9e6;
+            box-shadow: inset 6px 6px 10px 0 rgba(163, 177, 198, 0.7), inset -6px -6px 10px 0 rgba(255, 255, 255, 1);
+            border-radius: 16px;
+            border: 1px solid transparent;
+        }
+
+        .skeuo-input {
+            background: #e0e5ec;
+            box-shadow: inset 5px 5px 10px #a3b1c6, inset -5px -5px 10px #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            width: 100%;
+            color: #4a5568;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .skeuo-input:focus {
+            box-shadow: inset 7px 7px 12px #a3b1c6, inset -7px -7px 12px #ffffff;
+            background: #e6ebf2;
+        }
+
+        .skeuo-button {
+            background: linear-gradient(145deg, #f0f5fd, #caced4);
+            box-shadow: 5px 5px 10px #a3b1c6, -5px -5px 10px #ffffff;
+            border-radius: 12px;
+            border: 1px solid #ffffff;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .skeuo-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .skeuo-button:active {
+            background: #e0e5ec;
+            box-shadow: inset 5px 5px 10px #a3b1c6, inset -5px -5px 10px #ffffff;
+            color: #2b6cb0;
+            transform: translateY(2px);
+        }
+
+        .text-engraved {
+            color: #7a8a9e;
+            text-shadow: 1px 1px 0px #ffffff;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen py-10 px-4 md:px-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="skeuo-raised p-4 mb-12 flex items-center justify-between">
+            <div class="w-1/3 pl-2">
+                <a href="services.html" class="skeuo-button px-4 py-2 text-xs">
+                    <span class="material-symbols-outlined mr-2 text-[16px]">arrow_back</span> Return
+                </a>
+            </div>
+            <div class="w-1/3 flex justify-center">
+                <h1
+                    class="text-lg font-extrabold text-engraved uppercase tracking-widest hidden md:block text-center whitespace-nowrap">
+                    CLIENT TERMINAL</h1>
+            </div>
+            <div class="w-1/3 flex justify-end pr-2">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-4 h-4 rounded-full skeuo-inset bg-green-400 shadow-[inset_1px_1px_3px_rgba(0,0,0,0.3)] flex items-center justify-center">
+                        <div class="w-2 h-2 bg-green-200 rounded-full animate-pulse"></div>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest hidden sm:block">System
+                        Online</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="space-y-12">
+            <section class="skeuo-inset p-6 flex justify-between items-center relative">
+                <div
+                    class="absolute top-1/2 left-10 right-10 h-1 bg-gray-300 -translate-y-1/2 rounded-full z-0 shadow-inner">
+                </div>
+                <div class="relative z-10 flex flex-col items-center gap-2">
+                    <div
+                        class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold shadow-[0_0_10px_rgba(79,70,229,0.5)]">
+                        1</div>
+                    <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Intake</span>
+                </div>
+                <div class="relative z-10 flex flex-col items-center gap-2">
+                    <div
+                        class="w-8 h-8 rounded-full skeuo-raised text-gray-400 flex items-center justify-center font-bold">
+                        2</div>
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Booking</span>
+                </div>
+                <div class="relative z-10 flex flex-col items-center gap-2">
+                    <div
+                        class="w-8 h-8 rounded-full skeuo-raised text-gray-400 flex items-center justify-center font-bold">
+                        3</div>
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Payment</span>
+                </div>
+            </section>
+
+            <section class="skeuo-raised p-8 md:p-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-12 skeuo-inset rounded-full flex items-center justify-center text-indigo-600">
+                        <span class="material-symbols-outlined text-3xl">rocket_launch</span>
+                    </div>
+                    <div>
+                        <h2 class="text-engraved font-bold text-sm uppercase tracking-wider mb-1">Project Initiation
+                        </h2>
+                        <h1 class="text-3xl font-black text-gray-700 tracking-tighter">Enter Requirements</h1>
+                    </div>
+                </div>
+
+                <form id="projectForm" onsubmit="redirectToBooking(event)" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label
+                                class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-2">Client
+                                / Company Name</label>
+                            <input type="text" id="clientName" required placeholder="e.g., Acme Corp"
+                                class="skeuo-input" />
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-2">Email
+                                Address</label>
+                            <input type="email" id="clientEmail" required placeholder="hello@example.com"
+                                class="skeuo-input" />
+                        </div>
+                    </div>
+                    <div>
+                        <label
+                            class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-2">Selected
+                            Architecture</label>
+                        <div class="relative">
+                            <select id="projectType" class="skeuo-input appearance-none cursor-pointer">
+                                <option value="Web: Basic Blueprint">Web: Basic Blueprint</option>
+                                <option value="Web: Dynamic Engine">Web: Dynamic Engine</option>
+                                <option value="Web: Bespoke System">Web: Bespoke System</option>
+                                <option value="UI/UX: Wireframing">UI/UX: Wireframing</option>
+                                <option value="UI/UX: Visual Prototyping">UI/UX: Visual Prototyping</option>
+                                <option value="UI/UX: Complete Design System">UI/UX: Complete Design System</option>
+                                <option value="Redline: Standard Cut">Redline: Standard Cut</option>
+                                <option value="Redline: Dynamic Engine">Redline: Dynamic Engine</option>
+                                <option value="Redline: Cinematic Brand">Redline: Cinematic Brand</option>
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                <span class="material-symbols-outlined">expand_more</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-2">Project
+                            Scope</label>
+                        <textarea id="projectScope" required rows="5"
+                            placeholder="Detail your functionality requirements..."
+                            class="skeuo-input resize-none"></textarea>
+                    </div>
+
+                    <div
+                        class="pt-6 border-t border-gray-300/50 flex flex-col md:flex-row justify-between items-center gap-6">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-gray-400">calendar_month</span>
+                            <p class="text-xs text-gray-500 font-medium max-w-xs">Submitting this intake will route you
+                                to the scheduling portal to select your kickoff date.</p>
+                        </div>
+                        <button type="submit" class="skeuo-button px-10 py-4 text-indigo-700 w-full md:w-auto">
+                            Proceed to Booking <span class="material-symbols-outlined ml-2">arrow_forward</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const selectedService = params.get("service");
+
+            if (selectedService) {
+                const serviceMap = {
+                    "Web_Basic": "Web: Basic Blueprint",
+                    "Web_Dynamic": "Web: Dynamic Engine",
+                    "Web_Bespoke": "Web: Bespoke System",
+                    "UI_Wireframing": "UI/UX: Wireframing",
+                    "UI_Prototyping": "UI/UX: Visual Prototyping",
+                    "UI_Complete": "UI/UX: Complete Design System",
+                    "Video_Standard": "Redline: Standard Cut",
+                    "Video_Dynamic": "Redline: Dynamic Engine",
+                    "Video_Cinematic": "Redline: Cinematic Brand"
+                };
+
+                const dropdown = document.getElementById('projectType');
+                if (serviceMap[selectedService]) {
+                    dropdown.value = serviceMap[selectedService];
+                }
+            }
+        });
+
+        // Smart Price Router: Checks Local DB for custom prices, then routes to booking
+        function redirectToBooking(event) {
+            event.preventDefault();
+            const name = encodeURIComponent(document.getElementById('clientName').value);
+            const email = encodeURIComponent(document.getElementById('clientEmail').value);
+            const rawType = document.getElementById('projectType').value;
+            const type = encodeURIComponent(rawType);
+            const scope = encodeURIComponent(document.getElementById('projectScope').value);
+
+            // Fetch dynamic prices from Admin DB (localStorage)
+            const savedPricing = JSON.parse(localStorage.getItem('aether_prices')) || {};
+
+            // Master Price List mapping (uses DB value if exists, else fallback default)
+const priceMap = {
+    "Web: Basic Blueprint": savedPricing.price_web_basic || 30,
+    "Web: Dynamic Engine": savedPricing.price_web_dynamic || 80,
+    "Web: Bespoke System": savedPricing.price_web_bespoke || 250,
+    "UI/UX: Wireframing": savedPricing.price_ui_wire || 20,
+    "UI/UX: Visual Prototyping": savedPricing.price_ui_proto || 60,
+    "UI/UX: Complete Design System": savedPricing.price_ui_complete || 150,
+    "Redline: Standard Cut": savedPricing.price_vid_standard || 5,
+    "Redline: Dynamic Engine": savedPricing.price_vid_dynamic || 13,
+    "Redline: Cinematic Brand": savedPricing.price_vid_cinematic || 22
+};
+
+            // Gets the correct price based on what is currently selected
+            const finalPrice = priceMap[rawType] || 0;
+
+            window.location.href = `booking.html?name=${name}&email=${email}&type=${type}&scope=${scope}&price=${finalPrice}`;
+        }
+    </script>
+</body>
+
+</html>

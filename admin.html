@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AETHER // COMMAND CENTER (SECURE)</title>
+
+    <link rel="icon" type="image/jpeg" href="New%20Final.jpg" />
+    <link rel="apple-touch-icon" href="New%20Final.jpg" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #e2e8f0;
+            color: #475569;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Claymorphism Styles */
+        .clay-panel {
+            background: #e2e8f0;
+            border-radius: 32px;
+            box-shadow: 12px 12px 24px #cbd5e1,
+                -12px -12px 24px #ffffff,
+                inset 4px 4px 10px rgba(255, 255, 255, 0.7),
+                inset -4px -4px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .clay-inset {
+            background: #e2e8f0;
+            border-radius: 20px;
+            box-shadow: inset 6px 6px 12px #cbd5e1,
+                inset -6px -6px 12px #ffffff;
+            border: 1px solid transparent;
+        }
+
+        .clay-input {
+            background: #e2e8f0;
+            box-shadow: inset 5px 5px 10px #cbd5e1,
+                inset -5px -5px 10px #ffffff;
+            border: none;
+            border-radius: 16px;
+            padding: 14px 16px;
+            width: 100%;
+            color: #334155;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .clay-input:focus {
+            box-shadow: inset 7px 7px 14px #b8c2cc,
+                inset -7px -7px 14px #ffffff;
+            color: #4f46e5;
+        }
+
+        .clay-button {
+            background: #e2e8f0;
+            box-shadow: 6px 6px 12px #cbd5e1,
+                -6px -6px 12px #ffffff,
+                inset 2px 2px 5px rgba(255, 255, 255, 0.8),
+                inset -2px -2px 5px rgba(0, 0, 0, 0.02);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .clay-button:hover {
+            color: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 8px 8px 16px #cbd5e1,
+                -8px -8px 16px #ffffff,
+                inset 2px 2px 5px rgba(255, 255, 255, 0.8);
+        }
+
+        .clay-button:active,
+        .clay-button.active-state {
+            box-shadow: inset 5px 5px 10px #cbd5e1,
+                inset -5px -5px 10px #ffffff;
+            color: #4f46e5;
+            transform: translateY(1px);
+            border: 1px solid transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 15px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Chat Bubbles */
+        .chat-client {
+            align-self: flex-start;
+            background: #f1f5f9;
+            border-radius: 16px 16px 16px 0;
+            padding: 12px 16px;
+            color: #334155;
+            font-size: 13px;
+            max-width: 80%;
+            box-shadow: 4px 4px 8px #cbd5e1, -4px -4px 8px #ffffff;
+        }
+
+        .chat-admin {
+            align-self: flex-end;
+            background: #4f46e5;
+            border-radius: 16px 16px 0 16px;
+            padding: 12px 16px;
+            color: #ffffff;
+            font-size: 13px;
+            max-width: 80%;
+            box-shadow: 4px 4px 12px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4f46e5;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 6px 6px 15px rgba(148, 163, 184, 0.5), -6px -6px 15px #ffffff;
+            transition: bottom 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #toast.show {
+            bottom: 30px;
+        }
+    </style>
+</head>
+
+<body class="h-screen flex items-center justify-center p-6 relative">
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast"><span class="material-symbols-outlined text-[18px]">info</span> <span
+            id="toastMsg">Notification</span></div>
+
+    <!-- AUTHENTICATION OVERLAY -->
+    <div id="authScreen"
+        class="absolute inset-0 z-50 flex items-center justify-center bg-[#e2e8f0] transition-opacity duration-500">
+        <div class="clay-panel p-10 w-full max-w-sm flex flex-col items-center">
+            <div class="w-20 h-20 clay-inset rounded-full flex items-center justify-center text-indigo-600 mb-6">
+                <span class="material-symbols-outlined text-4xl">lock_person</span>
+            </div>
+            <h1 class="text-xl font-black text-slate-700 mb-1 tracking-widest uppercase text-glow">System Locked</h1>
+            <p class="text-xs text-slate-500 font-mono mb-8 font-bold">AETHER // SECURE PROTOCOL</p>
+
+            <input type="email" id="adminEmail" placeholder="Admin Email" class="clay-input mb-4" />
+            <input type="password" id="adminPass" placeholder="Password" class="clay-input mb-8"
+                onkeydown="if(event.key === 'Enter') authenticateAdmin()" />
+
+            <button id="authBtn" onclick="authenticateAdmin()" class="clay-button px-8 py-4 w-full text-indigo-600">
+                <span class="material-symbols-outlined mr-2">key</span> Authenticate
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN ADMIN DASHBOARD -->
+    <div id="adminDashboard" class="w-full h-full max-w-screen-2xl mx-auto flex gap-8 hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="w-64 clay-panel flex flex-col p-6 flex-shrink-0">
+            <div class="mb-4 flex items-center gap-3 pl-2">
+                <div class="w-12 h-12 clay-inset rounded-full flex items-center justify-center text-indigo-600">
+                    <span class="material-symbols-outlined">shield_person</span>
+                </div>
+                <div>
+                    <h1 class="text-sm font-black text-slate-800 tracking-widest uppercase">AETHER</h1>
+                    <span class="text-[10px] font-mono text-indigo-500 font-bold">COMMAND CENTER</span>
+                </div>
+            </div>
+
+            <!-- DB Connection Indicator -->
+            <div
+                class="mb-8 flex items-center gap-2 px-3 py-2 text-[10px] font-black uppercase tracking-widest text-slate-500 bg-slate-300/30 rounded-xl border border-slate-300/50">
+                <div id="db-status-dot"
+                    class="w-2 h-2 rounded-full bg-yellow-400 shadow-[0_0_5px_rgba(250,204,21,0.8)] animate-pulse">
+                </div>
+                <span id="db-status-text">Connecting...</span>
+            </div>
+
+            <nav class="space-y-4 flex-grow">
+                <div class="clay-button w-full justify-start px-6 py-4 active-state"
+                    onclick="switchTab('pricing', this)">
+                    <span class="material-symbols-outlined mr-3">currency_exchange</span> Pricing Matrix
+                </div>
+                <div class="clay-button w-full justify-start px-6 py-4" onclick="switchTab('comms', this)">
+                    <span class="material-symbols-outlined mr-3">radar</span> Comms Link
+                </div>
+            </nav>
+
+            <div class="border-t border-slate-300 pt-6">
+                <button onclick="logOutSystem()"
+                    class="clay-button w-full justify-start px-6 py-4 text-red-500 hover:text-red-600">
+                    <span class="material-symbols-outlined mr-3 text-[18px]">power_settings_new</span> Log Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-grow flex flex-col overflow-hidden relative">
+
+            <!-- PRICING MODULE -->
+            <div id="pricingModule" class="h-full flex flex-col clay-panel p-10 animate-fade-in">
+                <div class="flex justify-between items-center mb-8 border-b border-slate-300 pb-6">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-800 text-glow">Global Pricing Engine</h2>
+                        <p class="text-xs text-slate-500 font-mono mt-2 font-bold">Configure base USD rates.
+                            Automatically syncs to client terminal.</p>
+                    </div>
+                    <button onclick="syncPricingDatabase()"
+                        class="clay-button px-8 py-4 text-green-600 hover:text-green-700">
+                        <span class="material-symbols-outlined mr-2">cloud_upload</span> Deploy Updates
+                    </button>
+                </div>
+
+                <div class="overflow-y-auto pr-6 space-y-10 flex-grow pb-10">
+                    <!-- WEB -->
+                    <div>
+                        <h3
+                            class="text-sm font-black text-indigo-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined">web</span> Web Architecture
+                        </h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="clay-inset p-6">
+                                <label
+                                    class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">Basic
+                                    Blueprint</label>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 font-mono text-xl font-bold">$</span>
+                                    <input type="number" id="price_web_basic" value="300"
+                                        class="clay-input font-mono text-lg" />
+                                </div>
+                            </div>
+                            <div class="clay-inset p-6">
+                                <label
+                                    class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">Dynamic
+                                    Engine</label>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 font-mono text-xl font-bold">$</span>
+                                    <input type="number" id="price_web_dynamic" value="800"
+                                        class="clay-input font-mono text-lg" />
+                                </div>
+                            </div>
+                            <div class="clay-inset p-6">
+                                <label
+                                    class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">Bespoke
+                                    System</label>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 font-mono text-xl font-bold">$</span>
+                                    <input type="number" id="price_web_bespoke" value="2500"
+                                        class="clay-input font-mono text-lg text-indigo-600 font-bold" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UI/UX -->
+                    <div>
+                        <h3
+                            class="text-sm font-black text-purple-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined">architecture</span> UI/UX System Design
+                        </h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="clay-inset p-6">
+                                <label
+                                    class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">Wireframing</label>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 font-mono text-xl font-bold">$</span>
+                                    <input type="number" id="price_ui_wire" value="200"
+                                        class="clay-input font-mono text-lg" />
+                                </div>
+                            </div>
+                            <div class="clay-inset p-6">
+                                <label
+                                    class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">Visual
+                                    Prototyping</label>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 font-mono text-xl font-bold">$</span>
+                                    <input type="number" id="price_ui_proto" value="600"
+                                        class="clay-input font-mono text-lg" />
+                                </div>
+                            </div>
+                            <div class="clay-inset p-6">
+                                <label
+                                    class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">Complete
+                                    Design</label>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 font-mono text-xl font-bold">$</span>
+                                    <input type="number" id="price_ui_complete" value="1500"
+                                        class="clay-input font-mono text-lg" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VIDEO -->
+                    <div>
+                        <h3
+                            class="text-sm font-black text-red-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined">movie_creation</span> Redline Visuals
+                        </h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="clay-inset p-6">
+                                <label
+                                    class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">Standard
+                                    Cut</label>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 font-mono text-xl font-bold">$</span>
+                                    <input type="number" id="price_vid_standard" value="150"
+                                        class="clay-input font-mono text-lg" />
+                                </div>
+                            </div>
+                            <div class="clay-inset p-6">
+                                <label
+                                    class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">Dynamic
+                                    Engine</label>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 font-mono text-xl font-bold">$</span>
+                                    <input type="number" id="price_vid_dynamic" value="400"
+                                        class="clay-input font-mono text-lg" />
+                                </div>
+                            </div>
+                            <div class="clay-inset p-6">
+                                <label
+                                    class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">Cinematic
+                                    Brand</label>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 font-mono text-xl font-bold">$</span>
+                                    <input type="number" id="price_vid_cinematic" value="900"
+                                        class="clay-input font-mono text-lg" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMMS MODULE -->
+            <div id="commsModule" class="h-full flex gap-8 hidden">
+                <!-- Contact List -->
+                <div class="w-1/3 clay-panel p-8 flex flex-col">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-xl font-extrabold text-slate-800">Active Signals</h2>
+                        <button onclick="fetchClientList()" class="clay-button w-12 h-12 rounded-full text-indigo-600"
+                            title="Refresh">
+                            <span class="material-symbols-outlined text-[20px]">sync</span>
+                        </button>
+                    </div>
+                    <div class="relative mb-6">
+                        <input type="text" id="searchClients" placeholder="Filter clients..."
+                            class="clay-input py-3 text-sm" onkeyup="filterClients()" />
+                    </div>
+                    <div id="adminClientList" class="overflow-y-auto space-y-4 flex-grow pr-3">
+                        <p class="text-xs text-slate-500 font-bold text-center mt-10 uppercase tracking-widest">Fetching
+                            secure signals...</p>
+                    </div>
+                </div>
+
+                <!-- Chat Window -->
+                <div class="w-2/3 clay-panel p-8 flex flex-col">
+                    <div
+                        class="flex justify-between items-center border-b border-slate-300 pb-6 mb-6 flex-shrink-0 h-16">
+                        <div id="chatHeaderInfo" class="hidden flex-col">
+                            <h2 id="activeChatName" class="text-xl font-extrabold text-slate-800">Select a signal</h2>
+                            <span id="activeChatSubject"
+                                class="text-xs font-mono font-bold text-indigo-600 mt-1">Subject: Standby</span>
+                        </div>
+                        <div id="chatStandby" class="text-slate-400 font-bold text-sm uppercase tracking-widest">
+                            Awaiting connection...</div>
+
+                        <button id="btnDeleteThread"
+                            class="clay-button px-5 py-3 text-xs text-red-500 hidden hover:text-red-600"
+                            onclick="deleteThread()">
+                            <span class="material-symbols-outlined mr-2 text-[18px]">delete_forever</span> Purge Thread
+                        </button>
+                    </div>
+
+                    <div id="adminChatMessages"
+                        class="clay-inset flex-grow p-8 overflow-y-auto flex flex-col mb-8 space-y-3">
+                        <div class="text-center mt-auto mb-auto">
+                            <span
+                                class="material-symbols-outlined text-5xl text-slate-300 mb-3 block drop-shadow-sm">wifi_tethering</span>
+                            <span class="text-[11px] font-black text-slate-400 uppercase tracking-widest">Select a
+                                client to initiate comms</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 flex-shrink-0">
+                        <input type="text" id="adminReplyInput" placeholder="Draft transmission..."
+                            class="clay-input py-4 disabled:opacity-50" disabled
+                            onkeydown="if(event.key === 'Enter') sendAdminMessage()" />
+                        <button id="btnSend" class="clay-button px-10 rounded-2xl text-indigo-600 disabled:opacity-50"
+                            disabled onclick="sendAdminMessage()">
+                            <span class="material-symbols-outlined text-xl">send</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ==========================================
+        // SUPABASE LIVE CREDENTIALS
+        // ==========================================
+        const SUPABASE_URL = 'https://tjmoquktgcusgcylzqwi.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_SLdDSwzq8UxhaFfBrzzdBA_MSBt-HV_';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        let currentAdminEmail = "";
+        let realtimeChannel = null;
+        let listChannel = null;
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = message;
+            toast.style.background = isError ? '#ef4444' : '#4f46e5';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function formatTime(dateString) {
+            const date = dateString ? new Date(dateString) : new Date();
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // ==========================================
+        // SECURE AUTHENTICATION LOGIC
+        // ==========================================
+        document.addEventListener("DOMContentLoaded", async () => {
+            // Check if already logged in via active session
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session) {
+                unlockDashboard();
+            }
+        });
+
+        async function authenticateAdmin() {
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPass').value;
+            const btn = document.getElementById('authBtn');
+
+            if (!email || !password) {
+                showToast("Enter credentials.", true);
+                return;
+            }
+
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin mr-2">sync</span> Verifying...`;
+            btn.disabled = true;
+
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email: email,
+                password: password,
+            });
+
+            if (error) {
+                showToast(error.message, true);
+                btn.innerHTML = `<span class="material-symbols-outlined mr-2">key</span> Authenticate`;
+                btn.disabled = false;
+            } else {
+                showToast("Access Granted.");
+                unlockDashboard();
+            }
+        }
+
+        function unlockDashboard() {
+            document.getElementById('authScreen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('authScreen').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                loadSavedPrices();
+                fetchClientList();
+                subscribeToGlobalMessages();
+            }, 500);
+        }
+
+        async function logOutSystem() {
+            await supabase.auth.signOut();
+            window.location.reload(); // Instantly drops them back to the lock screen
+        }
+
+        // ==========================================
+        // UI & MODULE SWITCHING
+        // ==========================================
+        function switchTab(tab, element) {
+            document.querySelectorAll('.clay-button.w-full').forEach(t => t.classList.remove('active-state'));
+            element.classList.add('active-state');
+            document.getElementById('pricingModule').classList.add('hidden');
+            document.getElementById('commsModule').classList.add('hidden');
+
+            if (tab === 'pricing') document.getElementById('pricingModule').classList.remove('hidden');
+            if (tab === 'comms') {
+                document.getElementById('commsModule').classList.remove('hidden');
+                document.getElementById('commsModule').classList.add('flex');
+            }
+        }
+
+        // ==========================================
+        // PRICING LOGIC
+        // ==========================================
+        function loadSavedPrices() {
+            const savedPricing = localStorage.getItem('aether_prices');
+            if (savedPricing) {
+                const prices = JSON.parse(savedPricing);
+                for (const [key, value] of Object.entries(prices)) {
+                    if (document.getElementById(key)) document.getElementById(key).value = value;
+                }
+            }
+        }
+
+        function syncPricingDatabase() {
+            const prices = {
+                'price_web_basic': document.getElementById('price_web_basic').value,
+                'price_web_dynamic': document.getElementById('price_web_dynamic').value,
+                'price_web_bespoke': document.getElementById('price_web_bespoke').value,
+                'price_ui_wire': document.getElementById('price_ui_wire').value,
+                'price_ui_proto': document.getElementById('price_ui_proto').value,
+                'price_ui_complete': document.getElementById('price_ui_complete').value,
+                'price_vid_standard': document.getElementById('price_vid_standard').value,
+                'price_vid_dynamic': document.getElementById('price_vid_dynamic').value,
+                'price_vid_cinematic': document.getElementById('price_vid_cinematic').value
+            };
+            localStorage.setItem('aether_prices', JSON.stringify(prices));
+            showToast("Pricing Matrix Successfully Deployed.");
+        }
+
+        // ==========================================
+        // COMMS LOGIC (Secure RLS Active)
+        // ==========================================
+        async function fetchClientList() {
+            const { data, error } = await supabase.from('messages').select('client_email, subject, created_at').order('created_at', { ascending: false });
+
+            if (error) {
+                showToast("Permission Denied. RLS blocked access.", true);
+                return;
+            }
+
+            const listContainer = document.getElementById('adminClientList');
+            const uniqueClients = {};
+
+            data.forEach(msg => {
+                if (!uniqueClients[msg.client_email]) {
+                    uniqueClients[msg.client_email] = msg.subject;
+                }
+                if (uniqueClients[msg.client_email] === "Active Chat" && msg.subject !== "Active Chat") {
+                    uniqueClients[msg.client_email] = msg.subject;
+                }
+            });
+
+            listContainer.innerHTML = '';
+            for (const [email, subject] of Object.entries(uniqueClients)) {
+                let item = document.createElement('div');
+                item.className = `clay-inset p-5 client-list-item flex flex-col justify-center mb-4 cursor-pointer hover:bg-slate-300/30 transition-colors ${email === currentAdminEmail ? 'border-l-4 border-indigo-500' : 'border-l-4 border-transparent'}`;
+                item.dataset.email = email.toLowerCase();
+                item.onclick = function () { loadChatThread(email, subject, this); };
+                item.innerHTML = `
+                    <h4 class="text-sm font-extrabold text-slate-700 truncate">${email}</h4>
+                    <p class="text-[11px] font-mono font-bold text-indigo-500 truncate mt-1.5">${subject}</p>
+                `;
+                listContainer.appendChild(item);
+            }
+
+            if (Object.keys(uniqueClients).length === 0) {
+                listContainer.innerHTML = '<p class="text-xs text-slate-500 font-bold uppercase text-center mt-10">No active signals.</p>';
+            }
+        }
+
+        function filterClients() {
+            const term = document.getElementById('searchClients').value.toLowerCase();
+            document.querySelectorAll('.client-list-item').forEach(item => {
+                item.style.display = item.dataset.email.includes(term) ? 'flex' : 'none';
+            });
+        }
+
+        async function loadChatThread(email, subject, element) {
+            document.querySelectorAll('.client-list-item').forEach(i => i.classList.replace('border-indigo-500', 'border-transparent'));
+            if (element) element.classList.replace('border-transparent', 'border-indigo-500');
+
+            currentAdminEmail = email;
+            document.getElementById('chatStandby').classList.add('hidden');
+            document.getElementById('chatHeaderInfo').classList.remove('hidden');
+            document.getElementById('chatHeaderInfo').classList.add('flex');
+            document.getElementById('btnDeleteThread').classList.remove('hidden');
+
+            document.getElementById('activeChatName').innerText = email;
+            document.getElementById('activeChatSubject').innerText = "Subject: " + subject;
+            document.getElementById('adminReplyInput').disabled = false;
+            document.getElementById('btnSend').disabled = false;
+
+            const container = document.getElementById('adminChatMessages');
+            container.innerHTML = `<div class="text-center text-xs text-slate-500 mt-auto mb-auto font-mono font-bold animate-pulse">Syncing encrypted data...</div>`;
+
+            const { data: messages, error } = await supabase.from('messages').select('*').eq('client_email', currentAdminEmail).order('created_at', { ascending: true });
+
+            if (!error) {
+                container.innerHTML = `<div class="text-center mt-4 mb-8 w-full"><span class="text-[10px] font-black text-indigo-600 uppercase tracking-widest bg-indigo-100 px-4 py-2 rounded-full border border-indigo-200 shadow-sm">Secure Connection Established</span></div>`;
+                if (messages && messages.length > 0) messages.forEach(msg => appendMessageToUI(msg));
+                container.scrollTop = container.scrollHeight;
+            } else {
+                showToast("Failed to load thread.", true);
+            }
+            subscribeToActiveChat();
+        }
+
+        async function sendAdminMessage() {
+            if (!currentAdminEmail) return;
+            const input = document.getElementById('adminReplyInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = "";
+            const { error } = await supabase.from('messages').insert([{ client_email: currentAdminEmail, subject: "Active Chat", sender: 'admin', message: text }]);
+
+            if (error) {
+                showToast("Transmission Failed.", true);
+                console.error(error);
+            }
+        }
+
+        function appendMessageToUI(msg) {
+            const container = document.getElementById('adminChatMessages');
+            let wrapper = document.createElement('div');
+            wrapper.className = "flex flex-col w-full mb-4";
+
+            if (msg.sender === 'client') {
+                wrapper.innerHTML = `
+                    <div class="chat-client">${msg.message}</div>
+                    <span class="timestamp-client text-[10px] font-mono font-bold text-slate-400 mt-1.5 ml-2">Client • ${formatTime(msg.created_at)}</span>
+                `;
+            } else {
+                wrapper.innerHTML = `
+                    <div class="chat-admin">${msg.message}</div>
+                    <span class="timestamp-admin text-[10px] font-mono font-bold text-slate-400 mt-1.5 mr-2 self-end">You • ${formatTime(msg.created_at)}</span>
+                `;
+            }
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function subscribeToActiveChat() {
+            if (realtimeChannel) supabase.removeChannel(realtimeChannel);
+            realtimeChannel = supabase.channel('admin-active-room')
+                .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `client_email=eq.${currentAdminEmail}` }, payload => {
+                    appendMessageToUI(payload.new);
+                }).subscribe();
+        }
+
+        function subscribeToGlobalMessages() {
+            if (!listChannel) {
+                listChannel = supabase.channel('admin-global')
+                    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+                        fetchClientList();
+                    })
+                    .subscribe((status) => {
+                        const dot = document.getElementById('db-status-dot');
+                        const text = document.getElementById('db-status-text');
+
+                        if (status === 'SUBSCRIBED') {
+                            dot.className = "w-2 h-2 rounded-full bg-green-500 shadow-[0_0_5px_rgba(34,197,94,0.8)]";
+                            dot.classList.remove('animate-pulse');
+                            text.innerText = "DB Connected";
+                        } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+                            dot.className = "w-2 h-2 rounded-full bg-red-500 shadow-[0_0_5px_rgba(239,68,68,0.8)]";
+                            dot.classList.remove('animate-pulse');
+                            text.innerText = "DB Offline";
+                        }
+                    });
+            }
+        }
+
+        async function deleteThread() {
+            if (!currentAdminEmail) return;
+            if (confirm(`PURGE WARNING:\nAre you sure you want to permanently delete all communications with ${currentAdminEmail}?`)) {
+                const { error } = await supabase.from('messages').delete().eq('client_email', currentAdminEmail);
+                if (error) {
+                    showToast("Failed to purge thread.", true);
+                } else {
+                    currentAdminEmail = "";
+                    document.getElementById('chatHeaderInfo').classList.add('hidden');
+                    document.getElementById('chatHeaderInfo').classList.remove('flex');
+                    document.getElementById('chatStandby').classList.remove('hidden');
+                    document.getElementById('btnDeleteThread').classList.add('hidden');
+                    document.getElementById('adminChatMessages').innerHTML = `<div class="text-center mt-auto mb-auto"><span class="material-symbols-outlined text-5xl text-slate-300 mb-3 block drop-shadow-sm">wifi_tethering</span><span class="text-[11px] font-black text-slate-400 uppercase tracking-widest">Select a client to initiate comms</span></div>`;
+                    document.getElementById('adminReplyInput').disabled = true;
+                    document.getElementById('btnSend').disabled = true;
+                    fetchClientList();
+                    showToast("Thread purged successfully.");
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
